@@ -18,8 +18,12 @@ object Demo {
     @Throws(IOException::class)
     @JvmStatic
     fun main(args: Array<String>) {
-//        setLicenseKey("My Company", "ABC12-ABC12-ABC12-ABC12-ABC12-ABC12")
+        // tag::licence[]
+        // The licence of the library (an app key from the App keys section of the account on treemap.com); without one, the views are marked
+        // com.macrofocus.licensing.MacrofocusLicensing.register("MFL1.eyJ...")
+        // end::licence[]
 
+        // tag::model[]
         val inputStream = Demo::class.java.getResourceAsStream("Forbes Global 2000 - 2021.json")
         val dataFrame: DataFrame<Int, String, Any?> = JsonDataFrame.fromInputStream(inputStream)
         val treeMap: AbstractTreeMap<Int, String> = DefaultTreeMap(dataFrame)
@@ -52,7 +56,9 @@ object Demo {
         companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER)
 
         treeMap.view!!.isShowTiming = true
+        // end::model[]
 
+        // tag::component[]
         val configuration = createConfiguration(model, settings)
         val splitPane = JSplitPane(JSplitPane.HORIZONTAL_SPLIT, true, configuration, treeMap.component.nativeComponent)
         val mainPanel = JPanel(BorderLayout())
@@ -64,6 +70,7 @@ object Demo {
         frame.defaultCloseOperation = WindowConstants.EXIT_ON_CLOSE
         frame.setLocationRelativeTo(null)
         frame.isVisible = true
+        // end::component[]
     }
 
     private fun createConfiguration(model: TreeMapModel<AbstractTreeMapNode<Int, String>, Int, String>?, settings: TreeMapSettings<String>): JPanel {

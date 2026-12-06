@@ -16,6 +16,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEa
     compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
 }
 
+// tag::repositories[]
 repositories {
     maven { url = uri("https://maven.macrofocus.com/releases") }
     mavenCentral()
@@ -24,18 +25,21 @@ repositories {
 
     google()
 }
+// end::repositories[]
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
 
+// tag::attribute[]
 val frameworkAttribute = Attribute.of("mkui", String::class.java)
 configurations.all {
     afterEvaluate {
         attributes.attribute(frameworkAttribute, "swing")
     }
 }
+// end::attribute[]
 
 dependencies {
     val localDependencies = project.findProperty("localDependencies") as String?
@@ -45,11 +49,13 @@ dependencies {
         implementation(project(":mkui"))
         implementation(project(":treemap"))
     } else {
+        // tag::dependencies[]
         val macrofocusVersion = project.property("macrofocusVersion") as String
         implementation("org.macrofocus:macrofocus-common:$macrofocusVersion")
         implementation("org.molap:molap:$macrofocusVersion")
         implementation("org.mkui:mkui-swing:$macrofocusVersion")
         implementation("com.treemap:treemap-swing:$macrofocusVersion")
+        // end::dependencies[]
     }
 }
 
