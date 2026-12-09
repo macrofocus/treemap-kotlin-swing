@@ -1,5 +1,11 @@
 import com.treemap.*
-import com.treemap.RenderingFactory.Companion.FLAT
+import com.treemap.algorithm.Algorithm
+import com.treemap.algorithm.AlgorithmFactory
+import com.treemap.rendering.Rendering
+import com.treemap.rendering.RenderingFactory
+import com.treemap.rendering.RenderingFactory.Companion.FLAT
+import com.treemap.settings.TreeMapColumnSettings
+import com.treemap.settings.TreeMapSettings
 import org.mkui.font.crossplatform.CPFont
 import org.mkui.labeling.EnhancedLabel
 import org.mkui.palette.PaletteFactory
