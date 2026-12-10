@@ -55,11 +55,11 @@ object Demo {
 
         // Label
         val companySettings = settings.getColumnSettings("Company")
-        companySettings.setLabelingFont(CPFont(Font("Helvetica", Font.PLAIN, 9)).nativeFont) // 9 points is the minimum size that will be displayed
-        companySettings.setLabelingMinimumCharactersToDisplay(5)
-        companySettings.setLabelingResizeTextToFitShape(true)
-        companySettings.setLabelingVerticalAlignment(EnhancedLabel.CENTER)
-        companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER)
+        companySettings.labelingFont = CPFont(Font("Helvetica", Font.PLAIN, 9)).nativeFont // 9 points is the minimum size that will be displayed
+        companySettings.labelingMinimumCharactersToDisplay = 5
+        companySettings.labelingResizeTextToFitShape = true
+        companySettings.labelingVerticalAlignment = EnhancedLabel.CENTER
+        companySettings.labelingHorizontalAlignment = EnhancedLabel.CENTER
 
         treeMap.view!!.isShowTiming = true
         // end::model[]
@@ -85,7 +85,7 @@ object Demo {
         configuration.add(createGroupBy(Orientation.Vertical, model, settings))
         configuration.add(createSizeComboBox(model, settings))
         configuration.add(createColorComboBox(model, settings))
-        configuration.add(createAlgorithmComboBox(settings.getDefaultColumnSettings()))
+        configuration.add(createAlgorithmComboBox(settings.defaultColumnSettings))
         configuration.add(createRenderingComboBox(settings))
         configuration.add(Box.createGlue())
         return configuration
@@ -97,7 +97,7 @@ object Demo {
         settings: TreeMapSettings<String>
     ): HierarchicalComboBox<String> {
         val groupBy: HierarchicalComboBox<String> =
-            object : HierarchicalComboBox<String>(orientation, settings.getGroupByColumnsSelection(), model!!.groupByColumns) {
+            object : HierarchicalComboBox<String>(orientation, settings.groupByColumnsSelection, model!!.groupByColumns) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
                 }
@@ -126,7 +126,7 @@ object Demo {
         settings: TreeMapSettings<String>
     ): JComponent {
         val sizeComboBox: JComboBox<String?> =
-            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.getSizeColumnSelection(), model!!.sizeColumns)) {
+            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.sizeColumnSelection, model!!.sizeColumns)) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
                 }
@@ -139,7 +139,7 @@ object Demo {
         settings: TreeMapSettings<String>
     ): JComponent {
         val sizeComboBox: JComboBox<String?> =
-            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.getColorColumnSelection(), model!!.colorColumns)) {
+            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.colorColumnSelection, model!!.colorColumns)) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
                 }
@@ -149,7 +149,7 @@ object Demo {
 
     private fun createAlgorithmComboBox(settings: TreeMapColumnSettings): JComponent {
         val algorithmComboBox: JComboBox<Algorithm> =
-            object : JComboBox<Algorithm>(SingleSelectionComboBoxModel(settings.getAlgorithmProperty(),
+            object : JComboBox<Algorithm>(SingleSelectionComboBoxModel(settings.algorithmProperty,
                 AlgorithmFactory.instance.entries)) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
