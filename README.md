@@ -14,7 +14,7 @@ settings.groupByColumns = listOf("Sector", "Industry")
 settings.sizeColumn = "Market Value"
 settings.colorColumn = "Profits"
 model.getColorMap("Profits")!!.palette = PaletteFactory.instance["negpos"]!!.getPalette()
-settings.getColumnSettings("Company").setLabelingResizeTextToFitShape(true)
+settings.getColumnSettings("Company").labelingResizeTextToFitShape = true
 ```
 
 The view of the treemap is a Swing `JComponent`: `treeMap.component.nativeComponent`.
