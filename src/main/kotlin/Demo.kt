@@ -7,7 +7,6 @@ import com.treemap.rendering.RenderingFactory.Companion.FLAT
 import com.treemap.settings.TreeMapColumnSettings
 import com.treemap.settings.TreeMapSettings
 import org.mkui.font.crossplatform.CPFont
-import org.mkui.labeling.EnhancedLabel
 import org.mkui.palette.PaletteFactory
 import org.mkui.swing.HierarchicalComboBox
 import org.mkui.swing.Orientation
@@ -58,8 +57,8 @@ object Demo {
         companySettings.labelingFont = CPFont(Font("Helvetica", Font.PLAIN, 9)).nativeFont // 9 points is the minimum size that will be displayed
         companySettings.labelingMinimumCharactersToDisplay = 5
         companySettings.labelingResizeTextToFitShape = true
-        companySettings.labelingVerticalAlignment = EnhancedLabel.CENTER
-        companySettings.labelingHorizontalAlignment = EnhancedLabel.CENTER
+        companySettings.labelingVerticalAlignment = VerticalAlignment.Center
+        companySettings.labelingHorizontalAlignment = HorizontalAlignment.Center
 
         treeMap.view!!.isShowTiming = true
         // end::model[]
