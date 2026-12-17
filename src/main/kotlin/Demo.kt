@@ -11,6 +11,7 @@ import org.mkui.palette.PaletteFactory
 import org.mkui.swing.HierarchicalComboBox
 import org.mkui.swing.Orientation
 import org.mkui.swing.SingleSelectionComboBoxModel
+import org.mkui.selection.asProperty
 import org.molap.dataframe.DataFrame
 import org.molap.dataframe.JsonDataFrame
 import java.awt.BorderLayout
@@ -96,7 +97,7 @@ object Demo {
         settings: TreeMapSettings<String>
     ): HierarchicalComboBox<String> {
         val groupBy: HierarchicalComboBox<String> =
-            object : HierarchicalComboBox<String>(orientation, settings.groupByColumnsSelection, model!!.groupByColumns) {
+            object : HierarchicalComboBox<String>(orientation, settings.groupByColumnsSelection.asProperty(), model!!.groupByColumns) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
                 }
@@ -125,7 +126,7 @@ object Demo {
         settings: TreeMapSettings<String>
     ): JComponent {
         val sizeComboBox: JComboBox<String?> =
-            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.sizeColumnSelection, model!!.sizeColumns)) {
+            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.sizeColumnSelection.asProperty(), model!!.sizeColumns)) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
                 }
@@ -138,7 +139,7 @@ object Demo {
         settings: TreeMapSettings<String>
     ): JComponent {
         val sizeComboBox: JComboBox<String?> =
-            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.colorColumnSelection, model!!.colorColumns)) {
+            object : JComboBox<String?>(SingleSelectionComboBoxModel(settings.colorColumnSelection.asProperty(), model!!.colorColumns)) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
                 }
@@ -159,7 +160,7 @@ object Demo {
 
     private fun createRenderingComboBox(settings: TreeMapSettings<String>): JComponent {
         val renderingComboBox: JComboBox<Rendering?> =
-            object : JComboBox<Rendering?>(SingleSelectionComboBoxModel(settings.renderingSelection, RenderingFactory.instance.entries)) {
+            object : JComboBox<Rendering?>(SingleSelectionComboBoxModel(settings.renderingSelection.asProperty(), RenderingFactory.instance.entries)) {
                 override fun getMaximumSize(): Dimension {
                     return super.getPreferredSize()
                 }
